@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>貴志川高校 未来型校舎構想 — 学校再生・地域人材育成拠点化</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a3a5c;
+      --primary-light: #2d6a9f;
+      --accent: #e85d26;
+      --accent-light: #f4956a;
+      --gold: #c9a84c;
+      --gold-light: #f0d98a;
+      --green: #2e7d52;
+      --green-light: #d4edda;
+      --white: #ffffff;
+      --off-white: #f8f6f2;
+      --light: #edeae4;
+      --mid: #9a9590;
+      --dark: #1a1a18;
+      --serif: 'Noto Serif JP', serif;
+      --sans: 'Noto Sans JP', sans-serif;
+      --en: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--off-white); color: var(--dark); overflow-x: hidden; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 60px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(26, 58, 92, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo-badge {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: white; font-size: 0.85rem; font-family: var(--en);
+    }
+    .nav-logo-text {
+      font-size: 0.9rem; font-weight: 700; color: white; line-height: 1.2;
+    }
+    .nav-logo-sub { font-size: 0.65rem; color: rgba(255,255,255,0.55); font-weight: 400; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-cta {
+      padding: 8px 20px; border-radius: 100px;
+      background: var(--accent); color: white;
+      font-size: 0.78rem; font-weight: 700; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #c94d18; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding-bottom: 100px; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('images/real/real_01_commons_open.jpg') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(10,25,50,0.82) 0%,
+        rgba(20,50,90,0.70) 50%,
+        rgba(10,25,50,0.88) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 80px; max-width: 1300px; margin: 0 auto; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 100px;
+      background: rgba(232,93,38,0.25); border: 1px solid rgba(232,93,38,0.5);
+      color: var(--accent-light); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero-title {
+      font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-weight: 900; color: white; line-height: 1.15; margin-bottom: 12px;
+    }
+    .hero-title .accent { color: var(--gold-light); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 300;
+      color: rgba(255,255,255,0.75); margin-bottom: 40px; line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex; gap: 48px; margin-bottom: 48px;
+    }
+    .hero-stat-item { text-align: left; }
+    .hero-stat-num {
+      font-family: var(--en); font-size: 2.8rem; font-weight: 700;
+      color: white; line-height: 1;
+    }
+    .hero-stat-num .unit { font-size: 1.2rem; color: var(--gold-light); }
+    .hero-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 0.05em; }
+    .hero-cta-group { display: flex; gap: 16px; align-items: center; }
+    .btn-primary {
+      padding: 14px 32px; border-radius: 100px;
+      background: var(--accent); color: white;
+      font-size: 0.9rem; font-weight: 700; text-decoration: none;
+      transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #c94d18; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,93,38,0.4); }
+    .btn-outline {
+      padding: 14px 32px; border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.35); color: white;
+      font-size: 0.9rem; font-weight: 500; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .hero-scroll {
+      position: absolute; bottom: 32px; right: 80px; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.4); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* ===== CRISIS SECTION ===== */
+    .crisis-section {
+      background: var(--primary);
+      padding: 100px 80px;
+    }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .eyebrow {
+      font-family: var(--en); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--accent-light); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 900; line-height: 1.2; margin-bottom: 16px;
+    }
+    .crisis-section .section-title { color: white; }
+    .crisis-section .section-lead { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; max-width: 680px; margin-bottom: 60px; }
+    .crisis-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .crisis-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 32px 28px;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .crisis-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.1); }
+    .crisis-icon { font-size: 2rem; margin-bottom: 16px; }
+    .crisis-num {
+      font-family: var(--en); font-size: 3rem; font-weight: 700;
+      color: var(--accent-light); line-height: 1; margin-bottom: 8px;
+    }
+    .crisis-num .unit { font-size: 1.3rem; }
+    .crisis-label { font-size: 0.85rem; font-weight: 700; color: white; margin-bottom: 8px; }
+    .crisis-desc { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .crisis-divider {
+      margin: 60px 0;
+      height: 1px; background: rgba(255,255,255,0.1);
+    }
+    .crisis-quote {
+      background: rgba(232,93,38,0.15); border-left: 4px solid var(--accent);
+      border-radius: 0 16px 16px 0; padding: 28px 32px;
+      font-family: var(--serif); font-size: 1.2rem; font-weight: 700;
+      color: white; line-height: 1.6; max-width: 800px;
+    }
+
+    /* ===== VISION SECTION ===== */
+    .vision-section { padding: 120px 80px; background: var(--off-white); }
+    .vision-section .section-title { color: var(--primary); }
+    .vision-section .section-lead { color: #555; font-size: 1rem; line-height: 1.8; max-width: 680px; margin-bottom: 60px; }
+    .vision-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .vision-card {
+      background: white; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .vision-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.13); }
+    .vision-card-img { aspect-ratio: 16/10; overflow: hidden; }
+    .vision-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .vision-card:hover .vision-card-img img { transform: scale(1.05); }
+    .vision-card-body { padding: 28px; }
+    .vision-card-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 100px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .tag-blue { background: #ddeeff; color: var(--primary-light); }
+    .tag-orange { background: #fde8d8; color: var(--accent); }
+    .tag-green { background: var(--green-light); color: var(--green); }
+    .tag-gold { background: #fdf3d0; color: #8a6a10; }
+    .vision-card-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 10px; line-height: 1.4; }
+    .vision-card-text { font-size: 0.82rem; color: #666; line-height: 1.75; }
+
+    /* ===== STUDENT IMAGE ===== */
+    .student-section {
+      padding: 0; background: var(--dark); overflow: hidden;
+    }
+    .student-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .student-img { aspect-ratio: 1; overflow: hidden; }
+    .student-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+    .student-img:hover img { transform: scale(1.04); }
+    .student-content {
+      padding: 80px; display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(135deg, var(--primary) 0%, #0d2a45 100%);
+    }
+    .student-content .eyebrow { color: var(--gold-light); }
+    .student-content .section-title { color: white; margin-bottom: 24px; }
+    .student-content p { color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.85; margin-bottom: 16px; }
+    .student-list { list-style: none; margin-top: 24px; }
+    .student-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.5;
+    }
+    .student-list li:last-child { border-bottom: none; }
+    .list-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ===== ZONES SECTION ===== */
+    .zones-section { padding: 120px 80px; background: white; }
+    .zones-section .section-title { color: var(--primary); }
+    .zones-section .section-lead { color: #555; font-size: 1rem; line-height: 1.8; max-width: 680px; margin-bottom: 60px; }
+    .zones-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 60px;
+    }
+    .zone-card {
+      border-radius: 20px; padding: 28px 20px; text-align: center;
+      transition: transform 0.3s;
+    }
+    .zone-card:hover { transform: translateY(-6px); }
+    .zone-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .zone-name { font-weight: 700; font-size: 0.9rem; color: var(--dark); margin-bottom: 8px; }
+    .zone-desc { font-size: 0.75rem; color: #666; line-height: 1.6; }
+    .zone-1 { background: #e8f0fb; }
+    .zone-2 { background: #fff3e8; }
+    .zone-3 { background: #e8f5ee; }
+    .zone-4 { background: #fdf3d0; }
+    .zone-5 { background: #f0e8fb; }
+
+    .zones-feature {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    }
+    .zones-feature-img { border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.12); }
+    .zones-feature-img img { width: 100%; display: block; transition: transform 0.5s; }
+    .zones-feature-img:hover img { transform: scale(1.03); }
+    .zones-feature-text h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 900; color: var(--primary); margin-bottom: 20px; line-height: 1.3; }
+    .zones-feature-text p { font-size: 0.9rem; color: #555; line-height: 1.85; margin-bottom: 16px; }
+    .highlight-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 16px; padding: 24px 28px; margin-top: 24px;
+      color: white;
+    }
+    .highlight-box p { color: rgba(255,255,255,0.85); font-size: 0.85rem; line-height: 1.7; margin-bottom: 0; }
+    .highlight-box strong { color: var(--gold-light); }
+
+    /* ===== KPI SECTION ===== */
+    .kpi-section { padding: 120px 80px; background: var(--off-white); }
+    .kpi-section .section-title { color: var(--primary); }
+    .kpi-section .section-lead { color: #555; font-size: 1rem; line-height: 1.8; max-width: 680px; margin-bottom: 60px; }
+    .kpi-tabs { display: flex; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; }
+    .kpi-tab {
+      padding: 10px 24px; border-radius: 100px; border: none; cursor: pointer;
+      font-size: 0.82rem; font-weight: 700; font-family: var(--sans);
+      transition: all 0.2s;
+    }
+    .kpi-tab.active { background: var(--primary); color: white; }
+    .kpi-tab:not(.active) { background: white; color: var(--mid); border: 1px solid var(--light); }
+    .kpi-tab:not(.active):hover { border-color: var(--primary); color: var(--primary); }
+    .kpi-panels { }
+    .kpi-panel { display: none; }
+    .kpi-panel.active { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .kpi-card {
+      background: white; border-radius: 20px; padding: 28px 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      border-top: 4px solid transparent;
+      transition: transform 0.3s;
+    }
+    .kpi-card:hover { transform: translateY(-4px); }
+    .kpi-card.blue { border-top-color: var(--primary-light); }
+    .kpi-card.orange { border-top-color: var(--accent); }
+    .kpi-card.green { border-top-color: var(--green); }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-metric { font-family: var(--en); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 12px; }
+    .kpi-value { font-family: var(--serif); font-size: 1.5rem; font-weight: 900; color: var(--dark); margin-bottom: 8px; line-height: 1.2; }
+    .kpi-arrow { display: inline-block; margin-right: 4px; }
+    .kpi-arrow.up { color: var(--green); }
+    .kpi-arrow.down { color: var(--accent); }
+    .kpi-desc { font-size: 0.78rem; color: #777; line-height: 1.6; }
+
+    /* ===== ROADMAP ===== */
+    .roadmap-section { padding: 120px 80px; background: var(--primary); }
+    .roadmap-section .section-title { color: white; }
+    .roadmap-section .section-lead { color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.8; max-width: 680px; margin-bottom: 60px; }
+    .roadmap-steps { display: flex; flex-direction: column; gap: 0; }
+    .roadmap-step {
+      display: grid; grid-template-columns: 120px 1fr;
+      gap: 0; position: relative;
+    }
+    .roadmap-step:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: 59px; top: 60px; bottom: -20px;
+      width: 2px; background: rgba(255,255,255,0.15);
+    }
+    .roadmap-left {
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: 8px;
+    }
+    .roadmap-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--accent); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--en); font-size: 1.1rem; font-weight: 700;
+      flex-shrink: 0; z-index: 1;
+    }
+    .roadmap-right {
+      padding: 0 0 48px 24px;
+    }
+    .roadmap-phase {
+      font-family: var(--en); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 8px;
+    }
+    .roadmap-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 900; color: white; margin-bottom: 12px; }
+    .roadmap-items { list-style: none; }
+    .roadmap-items li {
+      font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.6;
+      padding: 6px 0; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .roadmap-items li::before { content: '→'; color: var(--accent-light); flex-shrink: 0; }
+    .roadmap-deliverable {
+      margin-top: 16px; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+      padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .roadmap-deliverable-icon { font-size: 1.2rem; }
+    .roadmap-deliverable-text { font-size: 0.82rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+    .roadmap-deliverable-text strong { color: var(--gold-light); }
+
+    /* ===== GALLERY SECTION ===== */
+    .gallery-section { padding: 120px 0; background: var(--dark); }
+    .gallery-header { padding: 0 80px; margin-bottom: 60px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .gallery-header .section-title { color: white; }
+    .gallery-header p { color: var(--mid); font-size: 0.88rem; max-width: 400px; line-height: 1.6; }
+    .gallery-header-right { text-align: right; }
+    .gallery-count { font-family: var(--en); font-size: 6rem; font-weight: 700; color: rgba(255,255,255,0.05); line-height: 1; }
+    .gallery-grid {
+      padding: 0 80px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 72px;
+      gap: 14px;
+    }
+    .gi { position: relative; border-radius: 14px; overflow: hidden; cursor: pointer; background: #222; }
+    .gi img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s, filter 0.3s; filter: brightness(0.85); }
+    .gi:hover img { transform: scale(1.06); filter: brightness(1); }
+    .gi-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+    }
+    .gi:hover .gi-overlay { opacity: 1; }
+    .gi-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; color: var(--gold-light); text-transform: uppercase; margin-bottom: 4px; }
+    .gi-title { font-family: var(--serif); font-size: 0.95rem; color: white; font-weight: 700; }
+    .gi-1 { grid-column: 1/6; grid-row: 1/7; }
+    .gi-2 { grid-column: 6/10; grid-row: 1/5; }
+    .gi-3 { grid-column: 10/13; grid-row: 1/5; }
+    .gi-4 { grid-column: 6/9; grid-row: 5/9; }
+    .gi-5 { grid-column: 9/13; grid-row: 5/9; }
+    .gi-6 { grid-column: 1/5; grid-row: 7/12; }
+    .gi-7 { grid-column: 5/9; grid-row: 9/13; }
+    .gi-8 { grid-column: 9/13; grid-row: 9/13; }
+    .gi-9 { grid-column: 1/5; grid-row: 12/16; }
+    .gi-10 { grid-column: 5/13; grid-row: 13/17; }
+
+    /* ===== CALL TO ACTION ===== */
+    .cta-section {
+      padding: 120px 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0a1e35 100%);
+      text-align: center;
+    }
+    .cta-section .eyebrow { color: var(--gold-light); text-align: center; }
+    .cta-section .section-title { color: white; text-align: center; margin-bottom: 20px; }
+    .cta-section p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; max-width: 600px; margin: 0 auto 48px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      padding: 16px 40px; border-radius: 100px;
+      background: linear-gradient(135deg, var(--gold), #e0b840);
+      color: var(--dark); font-size: 0.95rem; font-weight: 700;
+      text-decoration: none; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(201,168,76,0.4); }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark); padding: 60px 80px 0;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+    }
+    .footer-brand .logo { font-family: var(--serif); font-size: 1.2rem; color: white; font-weight: 900; margin-bottom: 12px; }
+    .footer-brand .logo span { color: var(--gold-light); }
+    .footer-brand p { font-size: 0.8rem; color: rgba(255,255,255,0.35); line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: white; }
+    .footer-bottom {
+      background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 20px 80px; margin-top: 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.97); z-index: 1000;
+      display: none; align-items: center; justify-content: center; flex-direction: row;
+      padding: 60px 80px; gap: 48px;
+    }
+    .lightbox.active { display: flex; }
+    .lb-left { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; }
+    .lb-img { max-width: 56vw; max-height: 78vh; object-fit: contain; border-radius: 14px; box-shadow: 0 40px 100px rgba(0,0,0,0.6); }
+    .lb-right {
+      flex: 0 0 340px; display: flex; flex-direction: column; gap: 18px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 28px; overflow-y: auto; max-height: 80vh;
+    }
+    .lb-zone-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      width: fit-content;
+    }
+    .lb-title { font-family: var(--serif); font-size: 1.2rem; color: white; font-weight: 700; line-height: 1.4; }
+    .lb-desc { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+    .lb-effect-block { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+    .lb-effect-label {
+      font-size: 0.63rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent-light); margin-bottom: 10px;
+    }
+    .lb-effect-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .lb-effect-icon { font-size: 0.95rem; flex-shrink: 0; margin-top: 2px; }
+    .lb-effect-text { font-size: 0.78rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+    .lb-use-block { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+    .lb-use-label {
+      font-size: 0.63rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #6dd5a0; margin-bottom: 10px;
+    }
+    .lb-use-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lb-use-tag {
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(109,213,160,0.12); border: 1px solid rgba(109,213,160,0.25);
+      color: rgba(255,255,255,0.7); font-size: 0.72rem;
+    }
+    .lb-close { position: absolute; top: 20px; right: 28px; background: none; border: none; color: rgba(255,255,255,0.4); font-size: 2rem; cursor: pointer; transition: color 0.2s; z-index: 10; }
+    .lb-close:hover { color: white; }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: white; font-size: 1.4rem; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; }
+    .lb-nav:hover { background: rgba(255,255,255,0.18); }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+    .lb-counter { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.12em; }
+    .gi-effect-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(232,93,38,0.88); backdrop-filter: blur(4px);
+      border-radius: 6px; padding: 3px 8px;
+      font-size: 0.6rem; font-weight: 700; color: white; letter-spacing: 0.06em;
+      opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    }
+    .gi:hover .gi-effect-badge { opacity: 1; }
+    .gi-real-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(109,213,160,0.88); backdrop-filter: blur(4px);
+      border-radius: 6px; padding: 3px 8px;
+      font-size: 0.6rem; font-weight: 700; color: #0a1a0f; letter-spacing: 0.06em;
+    }
+    @media (max-width: 900px) {
+      .lightbox { flex-direction: column; padding: 50px 16px 16px; gap: 12px; }
+      .lb-img { max-width: 92vw; max-height: 42vh; }
+      .lb-right { flex: none; width: 100%; max-height: 38vh; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .nav { padding: 0 32px; }
+      .hero-content { padding: 0 40px; }
+      .crisis-section, .vision-section, .zones-section, .kpi-section, .roadmap-section, .cta-section { padding: 80px 40px; }
+      .gallery-header, .gallery-grid { padding: 0 40px; }
+      .footer { padding: 60px 40px 0; grid-template-columns: 1fr 1fr; }
+      .footer-bottom { padding: 20px 40px; }
+      .crisis-grid { grid-template-columns: repeat(2, 1fr); }
+      .zones-grid { grid-template-columns: repeat(3, 1fr); }
+      .kpi-panel.active { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 24px; }
+      .vision-cards { grid-template-columns: 1fr; }
+      .student-grid { grid-template-columns: 1fr; }
+      .zones-feature { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; padding: 0 20px; }
+      .gi-1,.gi-2,.gi-3,.gi-4,.gi-5,.gi-6,.gi-7,.gi-8,.gi-9,.gi-10 { grid-column: auto; grid-row: auto; }
+      .footer { grid-template-columns: 1fr; }
+      .hero-scroll { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-badge">KH</div>
+    <div class="nav-logo-text">
+      貴志川高校 未来構想
+      <div class="nav-logo-sub">Next High School Vision 2026</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#crisis">現状と課題</a></li>
+    <li><a href="#vision">目指す姿</a></li>
+    <li><a href="#zones">学びのゾーン</a></li>
+    <li><a href="#kpi">KPI</a></li>
+    <li><a href="#roadmap">ロードマップ</a></li>
+    <li><a href="#gallery">ギャラリー</a></li>
+  </ul>
+  <a href="#roadmap" class="nav-cta">構想を見る →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      文部科学省 ネクストハイスクール構想 対応
+    </div>
+    <h1 class="hero-title">
+      貴志川高校を、<br /><span class="accent">地域の未来をつくる</span><br />学校へ。
+    </h1>
+    <p class="hero-subtitle">
+      未来型校舎（建替）による学校再生・地域人材育成拠点化<br />
+      基本構想策定プロジェクト 2026
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">0.29<span class="unit">倍</span></div>
+        <div class="hero-stat-label">現在の志願倍率</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">→<span class="unit"> 1.0+</span></div>
+        <div class="hero-stat-label">目標倍率（欠員解消）</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">5<span class="unit">つ</span></div>
+        <div class="hero-stat-label">学びのゾーン構想</div>
+      </div>
+    </div>
+    <div class="hero-cta-group">
+      <a href="#vision" class="btn-primary">ビジョンを見る →</a>
+      <a href="#roadmap" class="btn-outline">ロードマップ</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- CRISIS -->
+<section class="crisis-section" id="crisis">
+  <div class="section-inner">
+    <p class="eyebrow">Current Situation — 現状のファクト</p>
+    <h2 class="section-title">「入口危機」は<br />魅力の再定義で突破できる</h2>
+    <p class="crisis-section section-lead">
+      志願倍率0.29倍という数字は危機であると同時に、変革のチャンスです。
+      本校の資産（小規模・普通科・探究）を最大化し、地域人材育成を核にした未来型校舎へ。
+    </p>
+    <div class="crisis-grid">
+      <div class="crisis-card">
+        <div class="crisis-icon">📉</div>
+        <div class="crisis-num">0.29<span class="unit">倍</span></div>
+        <div class="crisis-label">志願倍率（募集危機）</div>
+        <div class="crisis-desc">定員割れが続き、学校の存続に関わる深刻な入口危機。魅力の再定義が急務。</div>
+      </div>
+      <div class="crisis-card">
+        <div class="crisis-icon">🏫</div>
+        <div class="crisis-num">1/3<span class="unit">棟</span></div>
+        <div class="crisis-label">施設稼働率（空き多）</div>
+        <div class="crisis-desc">3棟のうち約1棟がほぼ未稼働。空きスペースを未来型学習拠点へ転換する余地あり。</div>
+      </div>
+      <div class="crisis-card">
+        <div class="crisis-icon">🚶</div>
+        <div class="crisis-num">↑<span class="unit">増加</span></div>
+        <div class="crisis-label">退学主因：不登校・長期欠席</div>
+        <div class="crisis-desc">退学の主因は不登校→長期欠席。ハイブリッド学習環境の整備で定着率改善が可能。</div>
+      </div>
+      <div class="crisis-card">
+        <div class="crisis-icon">🔬</div>
+        <div class="crisis-num">△<span class="unit">課題</span></div>
+        <div class="crisis-label">探究活動（定量成果が未整備）</div>
+        <div class="crisis-desc">発表は活性化しているが、定量的な成果整備が不十分。可視化・発信強化が必要。</div>
+      </div>
+    </div>
+    <div class="crisis-divider"></div>
+    <div class="crisis-quote">
+      「小規模校だからこそできる、一人ひとりに寄り添う探究と地域連携。<br />
+      この強みを校舎・環境・仕組みで最大化する。それが貴志川高校の再生戦略。」
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision-section" id="vision">
+  <div class="section-inner">
+    <p class="eyebrow">Vision — 目指す生徒像</p>
+    <h2 class="section-title">「この学校が好き」と<br />言える生徒を育てる</h2>
+    <p class="vision-section section-lead">
+      地域課題を発見し、対話し、提案し、実装できる地域人材。
+      居場所と挑戦と誇りを持ち、登校困難でも学びが止まらない環境をつくります。
+    </p>
+    <div class="vision-cards">
+      <div class="vision-card">
+        <div class="vision-card-img">
+          <img src="images/real/real_03_students_active.jpg" alt="協働学習" />
+        </div>
+        <div class="vision-card-body">
+          <span class="vision-card-tag tag-blue">地域人材育成</span>
+          <h3 class="vision-card-title">地域課題を発見→対話→提案→実装できる力</h3>
+          <p class="vision-card-text">
+            地域の課題を自分ごととして捉え、仲間と対話しながら解決策を提案・実装する。
+            探究学習を通じて「使える知識」と「行動する力」を身につけます。
+          </p>
+        </div>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-img">
+          <img src="images/real/real_04_lecture_room.jpg" alt="オープン学習" />
+        </div>
+        <div class="vision-card-body">
+          <span class="vision-card-tag tag-orange">居場所×挑戦×誇り</span>
+          <h3 class="vision-card-title">「この学校が好き」と言える居場所と誇り</h3>
+          <p class="vision-card-text">
+            自分のペースで学べる多様な空間、挑戦を応援する文化、地域に誇れる成果。
+            「ここに来てよかった」と思える学校環境を設計します。
+          </p>
+        </div>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-img">
+          <img src="images/gen/gen_04_hybrid_studio.jpg" alt="デジタル学習" />
+        </div>
+        <div class="vision-card-body">
+          <span class="vision-card-tag tag-green">ハイブリッド標準</span>
+          <h3 class="vision-card-title">登校困難でも学びが止まらない環境</h3>
+          <p class="vision-card-text">
+            遠隔席常設・段階復帰導線・オンライン授業の標準化により、
+            不登校・長期欠席でも学びを継続できるハイブリッド学習体制を構築します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT IMAGE -->
+<section class="student-section">
+  <div class="student-grid">
+    <div class="student-img">
+      <img src="images/real/real_06_exterior.jpg" alt="学校外観" />
+    </div>
+    <div class="student-content">
+      <p class="eyebrow">Concept — Ørestad型を小規模最適化</p>
+      <h2 class="section-title">北欧の先進校に学ぶ<br />「壁のない学校」</h2>
+      <p>
+        デンマーク・コペンハーゲンのØrestad Gymnasiumは、「壁のない学校」として
+        世界的に注目される未来型高校です。吹き抜けの中央コモンズ、
+        モード別学習ゾーン、有機的な建築空間が生徒の自律的な学びを促します。
+      </p>
+      <p>
+        貴志川高校では、この先進的なコンセプトを小規模校の強みと組み合わせ、
+        地域に根ざした独自の「未来型校舎」として最適化します。
+      </p>
+      <ul class="student-list">
+        <li><span class="list-icon">🏛️</span>中央コモンズ（発表・展示・交流）＝学校の背骨</li>
+        <li><span class="list-icon">📚</span>学びのモード別ゾーン：協働／集中／対話／支援／配信</li>
+        <li><span class="list-icon">🌐</span>アクセス不利への処方：遠隔席常設＋段階復帰導線</li>
+        <li><span class="list-icon">🤝</span>地域連携スペース：企業・NPO・大学との協働拠点</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section class="zones-section" id="zones">
+  <div class="section-inner">
+    <p class="eyebrow">Learning Zones — 学びのモード別ゾーン</p>
+    <h2 class="section-title">5つのゾーンが<br />多様な学びを支える</h2>
+    <p class="zones-section section-lead">
+      固定された教室という概念を超え、生徒が学びのモードに合わせてゾーンを選ぶ。
+      それが貴志川高校の未来型校舎の核心です。
+    </p>
+    <div class="zones-grid">
+      <div class="zone-card zone-1">
+        <div class="zone-icon">🤝</div>
+        <div class="zone-name">協働ゾーン</div>
+        <div class="zone-desc">グループ探究・プロジェクト型学習・地域連携活動の拠点</div>
+      </div>
+      <div class="zone-card zone-2">
+        <div class="zone-icon">🎯</div>
+        <div class="zone-name">集中ゾーン</div>
+        <div class="zone-desc">個人学習・試験対策・深い思考に集中できる静寂空間</div>
+      </div>
+      <div class="zone-card zone-3">
+        <div class="zone-icon">💬</div>
+        <div class="zone-name">対話ゾーン</div>
+        <div class="zone-desc">教師・仲間・地域人との対話、発表・プレゼンの場</div>
+      </div>
+      <div class="zone-card zone-4">
+        <div class="zone-icon">🌱</div>
+        <div class="zone-name">支援ゾーン</div>
+        <div class="zone-desc">学び直し・個別支援・カウンセリング・段階復帰の導線</div>
+      </div>
+      <div class="zone-card zone-5">
+        <div class="zone-icon">📡</div>
+        <div class="zone-name">配信ゾーン</div>
+        <div class="zone-desc">遠隔授業・ハイブリッド学習・オンライン発信の常設拠点</div>
+      </div>
+    </div>
+    <div class="zones-feature">
+      <div class="zones-feature-img">
+        <img src="images/gen/gen_01_library_commons.jpg" alt="図書館・メディアセンター" />
+      </div>
+      <div class="zones-feature-text">
+        <h3>中央コモンズが<br />学校の「背骨」になる</h3>
+        <p>
+          すべてのゾーンが繋がる中央コモンズは、発表・展示・交流が生まれる
+          学校の心臓部です。生徒の探究成果、地域連携プロジェクト、
+          日常の対話がここで可視化されます。
+        </p>
+        <p>
+          北欧の先進校が実証した「オープンアーキテクチャー」を、
+          貴志川の地域性・生徒規模・教員文化に合わせて最適化します。
+        </p>
+        <div class="highlight-box">
+          <p>
+            <strong>既存施設の活用：</strong>3棟のうち約1棟がほぼ未稼働。
+            この空きスペースを中央コモンズ・ハイブリッド配信室・
+            地域連携ラボへ転換することで、大規模新築なしに変革が可能です。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section class="kpi-section" id="kpi">
+  <div class="section-inner">
+    <p class="eyebrow">KPI — 期待効果・成果指標</p>
+    <h2 class="section-title">変革を数字で<br />示せる学校へ</h2>
+    <p class="kpi-section section-lead">
+      「感覚」ではなく「データ」で学校の変化を示す。
+      4つの領域でKPIを設定し、設置者・自治体・地域に説明できる学校をつくります。
+    </p>
+    <div class="kpi-tabs">
+      <button class="kpi-tab active" onclick="switchTab('chiiki')">🌏 地域人材育成</button>
+      <button class="kpi-tab" onclick="switchTab('boshu')">📈 募集・認知</button>
+      <button class="kpi-tab" onclick="switchTab('teichaku')">🏫 定着・支援</button>
+      <button class="kpi-tab" onclick="switchTab('soshiki')">👥 組織・教員</button>
+    </div>
+    <div class="kpi-panels">
+      <div class="kpi-panel active" id="panel-chiiki">
+        <div class="kpi-card blue">
+          <div class="kpi-metric">Regional Projects</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>地域連携PJ数</div>
+          <div class="kpi-desc">地域企業・NPO・行政との協働プロジェクト数。年度ごとに増加を目標とする。</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-metric">Partner Organizations</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>協働先数</div>
+          <div class="kpi-desc">連携する地域組織・企業・大学の数。多様なパートナーシップを構築する。</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-metric">Outcomes Returned</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>成果還元数</div>
+          <div class="kpi-desc">探究成果を地域に還元した件数。発表会・報告書・実装事例などを計測。</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-metric">External Presentations</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>対外発表数</div>
+          <div class="kpi-desc">学外・地域・全国での発表・登壇数。生徒の発信力と学校の認知向上に直結。</div>
+        </div>
+      </div>
+      <div class="kpi-panel" id="panel-boshu">
+        <div class="kpi-card orange">
+          <div class="kpi-metric">Application Rate</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>志願倍率改善</div>
+          <div class="kpi-desc">現在0.29倍→欠員解消→1.0倍超を段階的に目標。魅力発信と環境整備の成果指標。</div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-metric">Awareness</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>説明会参加者数</div>
+          <div class="kpi-desc">学校説明会・オープンキャンパスへの参加者数。認知向上の先行指標として計測。</div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-metric">Content Views</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>成果物閲覧数</div>
+          <div class="kpi-desc">探究成果・学校紹介コンテンツのオンライン閲覧数。デジタル認知の指標。</div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-metric">Media Coverage</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>メディア掲載数</div>
+          <div class="kpi-desc">地域紙・SNS・教育メディアへの掲載・取材数。学校ブランディングの指標。</div>
+        </div>
+      </div>
+      <div class="kpi-panel" id="panel-teichaku">
+        <div class="kpi-card green">
+          <div class="kpi-metric">New Long-term Absence</div>
+          <div class="kpi-value"><span class="kpi-arrow down">↓</span>長期欠席新規数</div>
+          <div class="kpi-desc">新規の長期欠席者数を減少させる。ハイブリッド環境整備と早期支援体制の成果。</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-metric">Return Rate</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>復帰率</div>
+          <div class="kpi-desc">長期欠席から学校・学習への復帰率。段階復帰導線と支援ゾーンの効果を計測。</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-metric">Dropout Rate</div>
+          <div class="kpi-value"><span class="kpi-arrow down">↓</span>転退学率</div>
+          <div class="kpi-desc">転学・退学率の低下。居場所感と学習継続環境の整備が直接影響する指標。</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-metric">Credit Completion</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>単位修得率</div>
+          <div class="kpi-desc">単位修得率の向上。学び直し支援・個別最適化学習の効果を示す基本指標。</div>
+        </div>
+      </div>
+      <div class="kpi-panel" id="panel-soshiki">
+        <div class="kpi-card gold">
+          <div class="kpi-metric">Teacher Engagement</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>教員エンゲージメント</div>
+          <div class="kpi-desc">月次パルスサーベイによる教員満足度・やりがい指数。組織変革の先行指標。</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-metric">Knowledge Sharing</div>
+          <div class="kpi-value"><span class="kpi-arrow down">↓</span>属人化度</div>
+          <div class="kpi-desc">特定教員への依存度低下。ナレッジ共有・チーム型授業設計の浸透を計測。</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-metric">Meeting Efficiency</div>
+          <div class="kpi-value"><span class="kpi-arrow down">↓</span>会議時間</div>
+          <div class="kpi-desc">月間会議時間の削減。業務効率化により教員が生徒と向き合う時間を増やす。</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-metric">Collaboration</div>
+          <div class="kpi-value"><span class="kpi-arrow up">↑</span>教科横断授業数</div>
+          <div class="kpi-desc">教科横断・チームティーチングの授業数。組織的な授業改善の進捗指標。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap-section" id="roadmap">
+  <div class="section-inner">
+    <p class="eyebrow">Roadmap — まず「基本構想」まで</p>
+    <h2 class="section-title">設置者・自治体・ゼネコンに<br />説明できる状態をつくる</h2>
+    <p class="roadmap-section section-lead">
+      大きな変革も、最初の一歩は「基本構想の策定」から。
+      教育要件と施設要件を統合した構想書を作り、関係者を動かします。
+    </p>
+    <div class="roadmap-steps">
+      <div class="roadmap-step">
+        <div class="roadmap-left">
+          <div class="roadmap-num">01</div>
+        </div>
+        <div class="roadmap-right">
+          <div class="roadmap-phase">Phase 1 — 校内PJ化</div>
+          <div class="roadmap-title">教育要件・施設要件を統合する校内プロジェクト立ち上げ</div>
+          <ul class="roadmap-items">
+            <li>プロジェクトチーム編成（管理職・各部主任・担任代表）</li>
+            <li>教育ビジョン・生徒像の言語化と共有</li>
+            <li>施設要件（ゾーニング・面積・設備）の洗い出し</li>
+            <li>スケジュール・役割分担の確定</li>
+          </ul>
+          <div class="roadmap-deliverable">
+            <span class="roadmap-deliverable-icon">📋</span>
+            <div class="roadmap-deliverable-text"><strong>成果物：</strong>プロジェクト憲章・役割分担表・スケジュール</div>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-left">
+          <div class="roadmap-num">02</div>
+        </div>
+        <div class="roadmap-right">
+          <div class="roadmap-phase">Phase 2 — 現状調査</div>
+          <div class="roadmap-title">通学実態・不登校プロセス・探究棚卸し・施設調査</div>
+          <ul class="roadmap-items">
+            <li>通学実態調査（交通手段・所要時間・困難要因）</li>
+            <li>不登校・長期欠席プロセスの可視化（フロー図）</li>
+            <li>探究活動の棚卸し（テーマ・連携先・成果物一覧）</li>
+            <li>敷地・施設の現況調査（空き室・設備状況・耐震）</li>
+          </ul>
+          <div class="roadmap-deliverable">
+            <span class="roadmap-deliverable-icon">📊</span>
+            <div class="roadmap-deliverable-text"><strong>成果物：</strong>現状調査レポート・課題マップ・施設現況図</div>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-left">
+          <div class="roadmap-num">03</div>
+        </div>
+        <div class="roadmap-right">
+          <div class="roadmap-phase">Phase 3 — 外部ヒアリング</div>
+          <div class="roadmap-title">設置者・施設担当→県教委・設計事務所・ゼネコン複数社</div>
+          <ul class="roadmap-items">
+            <li>設置者（市教委）への初期相談・方向性確認</li>
+            <li>県教育委員会との施設整備方針のすり合わせ</li>
+            <li>設計事務所・ゼネコン複数社へのヒアリング（概算・工期）</li>
+            <li>先進校視察（Ørestad型・国内事例）</li>
+          </ul>
+          <div class="roadmap-deliverable">
+            <span class="roadmap-deliverable-icon">🗂️</span>
+            <div class="roadmap-deliverable-text"><strong>成果物：</strong>ヒアリング議事録・先進校視察報告書</div>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-left">
+          <div class="roadmap-num">04</div>
+        </div>
+        <div class="roadmap-right">
+          <div class="roadmap-phase">Phase 4 — 基本構想策定</div>
+          <div class="roadmap-title">ゾーニング2案＋概算レンジ＋段階整備案＋KPI＋財源ストーリー</div>
+          <ul class="roadmap-items">
+            <li>ゾーニング案2パターンの作成（図面・3Dイメージ）</li>
+            <li>概算工事費レンジの算出（最小〜最大シナリオ）</li>
+            <li>段階整備案（フェーズ1〜3の優先順位）</li>
+            <li>KPIたたき台の設定・財源ストーリーの構築</li>
+          </ul>
+          <div class="roadmap-deliverable">
+            <span class="roadmap-deliverable-icon">🏗️</span>
+            <div class="roadmap-deliverable-text"><strong>最終成果物：</strong><strong>基本構想書（教育×施設統合版）</strong>— 設置者・自治体・ゼネコンへの説明資料として完成</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <p class="eyebrow" style="color:rgba(255,255,255,0.5)">Photo Gallery — 未来型校舎のイメージ</p>
+      <h2 class="section-title" style="color:white">日本の高校・未来型校舎<br />17のシーン</h2>
+      <p>実際の先進校と、貴志川高校が目指す未来の姿をビジュアルで体感してください。<br />実写真7枚＋AIビジョン10枚で構成しています。</p>
+    </div>
+    <div class="gallery-header-right">
+      <div class="gallery-count">17</div>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gi gi-1" onclick="openLB(0)">
+      <img src="images/real/real_06_exterior.jpg" alt="外観" />
+      <div class="gi-real-badge">実写</div>
+      <div class="gi-effect-badge">環境整備・ブランド</div>
+      <div class="gi-overlay"><div class="gi-num">01/17</div><div class="gi-title">外観・正面ファサード【実写】</div></div>
+    </div>
+    <div class="gi gi-2" onclick="openLB(1)">
+      <img src="images/real/real_01_commons_open.jpg" alt="コモンズ" />
+      <div class="gi-real-badge">実写</div>
+      <div class="gi-effect-badge">協働・対話学習</div>
+      <div class="gi-overlay"><div class="gi-num">02/17</div><div class="gi-title">オープンコモンズ【実写】</div></div>
+    </div>
+    <div class="gi gi-3" onclick="openLB(2)">
+      <img src="images/real/real_05_class_lesson.jpg" alt="授業風景" />
+      <div class="gi-real-badge">実写</div>
+      <div class="gi-effect-badge">アクティブラーニング</div>
+      <div class="gi-overlay"><div class="gi-num">03/17</div><div class="gi-title">アクティブ授業【実写】</div></div>
+    </div>
+    <div class="gi gi-4" onclick="openLB(3)">
+      <img src="images/real/real_04_lecture_room.jpg" alt="講義室" />
+      <div class="gi-real-badge">実写</div>
+      <div class="gi-effect-badge">発表・探究発信</div>
+      <div class="gi-overlay"><div class="gi-num">04/17</div><div class="gi-title">多目的講義室【実写】</div></div>
+    </div>
+    <div class="gi gi-5" onclick="openLB(4)">
+      <img src="images/real/real_03_students_active.jpg" alt="生徒活動" />
+      <div class="gi-real-badge">実写</div>
+      <div class="gi-effect-badge">探究・PBL</div>
+      <div class="gi-overlay"><div class="gi-num">05/17</div><div class="gi-title">探究・制作活動【実写】</div></div>
+    </div>
+    <div class="gi gi-6" onclick="openLB(5)">
+      <img src="images/real/real_02_corridor_bench.jpg" alt="廊下ベンチ" />
+      <div class="gi-real-badge">実写</div>
+      <div class="gi-effect-badge">居場所・定着支援</div>
+      <div class="gi-overlay"><div class="gi-num">06/17</div><div class="gi-title">廊下・くつろぎスペース【実写】</div></div>
+    </div>
+    <div class="gi gi-7" onclick="openLB(6)">
+      <img src="images/real/real_07_corridor_entry.jpg" alt="エントリー廊下" />
+      <div class="gi-real-badge">実写</div>
+      <div class="gi-effect-badge">段階復帰・動線</div>
+      <div class="gi-overlay"><div class="gi-num">07/17</div><div class="gi-title">エントリー・廊下【実写】</div></div>
+    </div>
+    <div class="gi gi-8" onclick="openLB(7)">
+      <img src="images/gen/gen_01_library_commons.jpg" alt="図書館" />
+      <div class="gi-overlay"><div class="gi-num">08/17</div><div class="gi-title">図書館・メディアコモンズ</div></div>
+    </div>
+    <div class="gi gi-9" onclick="openLB(8)">
+      <img src="images/gen/gen_02_presentation_area.jpg" alt="発表エリア" />
+      <div class="gi-overlay"><div class="gi-num">09/17</div><div class="gi-title">探究発表・プレゼンエリア</div></div>
+    </div>
+    <div class="gi gi-10" onclick="openLB(9)">
+      <img src="images/gen/gen_03_outdoor_terrace.jpg" alt="屋外テラス" />
+      <div class="gi-overlay"><div class="gi-num">10/17</div><div class="gi-title">屋外テラス・中庭</div></div>
+    </div>
+    <div class="gi gi-1" onclick="openLB(10)">
+      <img src="images/gen/gen_04_hybrid_studio.jpg" alt="ハイブリッド配信室" />
+      <div class="gi-overlay"><div class="gi-num">11/17</div><div class="gi-title">ハイブリッド配信スタジオ</div></div>
+    </div>
+    <div class="gi gi-2" onclick="openLB(11)">
+      <img src="images/gen/gen_05_group_work.jpg" alt="グループワーク" />
+      <div class="gi-overlay"><div class="gi-num">12/17</div><div class="gi-title">グループ協働ゾーン</div></div>
+    </div>
+    <div class="gi gi-3" onclick="openLB(12)">
+      <img src="images/gen/gen_06_study_booths.jpg" alt="集中ブース" />
+      <div class="gi-overlay"><div class="gi-num">13/17</div><div class="gi-title">個人集中ブース</div></div>
+    </div>
+    <div class="gi gi-4" onclick="openLB(13)">
+      <img src="images/gen/gen_07_teachers_office.jpg" alt="職員室" />
+      <div class="gi-overlay"><div class="gi-num">14/17</div><div class="gi-title">教員ワークスペース</div></div>
+    </div>
+    <div class="gi gi-5" onclick="openLB(14)">
+      <img src="images/gen/gen_08_community_lab.jpg" alt="地域連携ラボ" />
+      <div class="gi-overlay"><div class="gi-num">15/17</div><div class="gi-title">地域連携ラボ</div></div>
+    </div>
+    <div class="gi gi-6" onclick="openLB(15)">
+      <img src="images/gen/gen_09_multipurpose_hall.jpg" alt="多目的ホール" />
+      <div class="gi-overlay"><div class="gi-num">16/17</div><div class="gi-title">多目的ホール・体育館</div></div>
+    </div>
+    <div class="gi gi-7" onclick="openLB(16)">
+      <img src="images/gen/gen_10_morning_entrance.jpg" alt="朝のエントランス" />
+      <div class="gi-overlay"><div class="gi-num">17/17</div><div class="gi-title">朝のエントランス・登校</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="eyebrow">Next Step — 次のアクション</p>
+  <h2 class="section-title">今こそ、動き出す時。</h2>
+  <p>
+    貴志川高校の未来は、ここにいる私たちの手でつくられます。
+    基本構想策定プロジェクトへの参加・議論・アイデアを、ぜひ持ち寄ってください。
+  </p>
+  <div class="cta-buttons">
+    <a href="#roadmap" class="btn-gold">📋 ロードマップを確認する</a>
+    <a href="#kpi" class="btn-outline">📊 KPIを見る</a>
+    <a href="#gallery" class="btn-outline">🖼️ ギャラリーを見る</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="logo">貴志川高校<span>未来構想</span></div>
+    <p>
+      文部科学省ネクストハイスクール構想に基づく、
+      未来型校舎（建替）による学校再生・地域人材育成拠点化プロジェクト。
+      基本構想策定に向けた内部共有サイトです。
+    </p>
+  </div>
+  <div class="footer-col">
+    <h4>構想内容</h4>
+    <ul>
+      <li><a href="#crisis">現状と課題</a></li>
+      <li><a href="#vision">目指す生徒像</a></li>
+      <li><a href="#zones">学びのゾーン</a></li>
+      <li><a href="#kpi">KPI・成果指標</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>プロセス</h4>
+    <ul>
+      <li><a href="#roadmap">ロードマップ</a></li>
+      <li><a href="#gallery">ビジョンギャラリー</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>参照</h4>
+    <ul>
+      <li><a href="#">文部科学省 ネクストハイスクール</a></li>
+      <li><a href="#">Ørestad Gymnasium（DK）</a></li>
+      <li><a href="#">3XN Architects</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 貴志川高校 未来型校舎構想 基本構想策定プロジェクト — 内部共有資料</p>
+  <p>ギャラリー画像はAIにより生成されたイメージです</p>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLBBg(event)">
+  <button class="lb-close" onclick="closeLB()">×</button>
+  <div class="lb-counter" id="lb-counter"></div>
+  <button class="lb-nav lb-prev" onclick="navLB(-1)">‹</button>
+  <div class="lb-left">
+    <img class="lb-img" id="lb-img" src="" alt="" />
+  </div>
+  <div class="lb-right">
+    <div class="lb-zone-tag" id="lb-zone"></div>
+    <div class="lb-title" id="lb-title"></div>
+    <div class="lb-desc" id="lb-desc"></div>
+    <div class="lb-effect-block">
+      <div class="lb-effect-label">📚 教育効果</div>
+      <div id="lb-effects"></div>
+    </div>
+    <div class="lb-use-block">
+      <div class="lb-use-label">🎯 活用シーン</div>
+      <div class="lb-use-tags" id="lb-uses"></div>
+    </div>
+  </div>
+  <button class="lb-nav lb-next" onclick="navLB(1)">›</button>
+</div>
+
+<script>
+  // KPI Tabs
+  function switchTab(id) {
+    document.querySelectorAll('.kpi-tab').forEach((t,i) => {
+      const ids = ['chiiki','boshu','teichaku','soshiki'];
+      t.classList.toggle('active', ids[i] === id);
+    });
+    document.querySelectorAll('.kpi-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  // Lightbox - Updated with 17 photos (7 real + 10 AI generated)
+  const lbData = [
+    {
+      src: 'images/real/real_06_exterior.jpg',
+      title: '外観・正面ファサード【実写】',
+      zone: '環境整備 / ブランド形成',
+      desc: '山々を望む開放的な外観。大型ガラス窓と木製階段が内外をつなぎ、屋外にはグリーンソファとハンモックチェア。屋上の小型風車がサステナビリティを象徴。',
+      effects: [
+        { icon: '🏫', text: '学校への帰属意識・誇りを高める「見える化」効果。外観が魅力的であることで、在校生・保護者・地域住民の学校への信頼感が向上する。' },
+        { icon: '📣', text: '中学生・保護者への訴求力。オープンスクールや学校説明会での第一印象を左右し、志願倍率改善に直結する。' },
+        { icon: '🌱', text: '屋外学習・非公式な対話の場。授業外の時間に生徒が自然に集まり、交流・休憩・自学が生まれる。' }
+      ],
+      uses: ['学校説明会・広報', '地域連携イベント', '屋外授業', '生徒の居場所']
+    },
+    {
+      src: 'images/real/real_01_commons_open.jpg',
+      title: 'オープンコモンズ【実写】',
+      zone: '協働ゾーン / 中央コモンズ',
+      desc: '大型ガラス窓に面したオープンコモンズ。可動式テーブルと赤・白のカラフルな椅子、吹き抜けの上階には別の学習スペース。学校の「背骨」となる中心空間。',
+      effects: [
+        { icon: '🤝', text: '協働学習の促進。固定された教室の壁をなくすことで、異学年・異クラスの生徒が自然に交流し、多様な視点からの学びが生まれる。' },
+        { icon: '📊', text: '探究成果の可視化。展示・発表スペースとして機能し、生徒の学びを学校全体・地域に向けて発信できる。' },
+        { icon: '🔄', text: 'フレキシブルな学習環境。可動式家具により、講義・グループワーク・発表会など多様な学習形態に即座に対応できる。' }
+      ],
+      uses: ['探究発表会', 'グループ学習', '地域連携展示', '朝のホームルーム', '非公式対話']
+    },
+    {
+      src: 'images/real/real_05_class_lesson.jpg',
+      title: 'アクティブ授業【実写】',
+      zone: '対話ゾーン / 協働ゾーン',
+      desc: 'グループ配置の机でワークシートに取り組む生徒たち。プロジェクターと大型スクリーンで内容を提示しながら、生徒が互いに議論する。上階には個別学習スペース。',
+      effects: [
+        { icon: '💬', text: 'アクティブラーニングの実践。生徒が受動的に聞くのではなく、互いに議論・説明することで深い理解と思考力が育まれる。' },
+        { icon: '🧠', text: '多様な学習スタイルへの対応。グループ学習と個別学習（上階）を同一空間で並行して行うことで、生徒の学習ペースに合わせた支援が可能。' },
+        { icon: '📱', text: 'ICT活用の推進。プロジェクターやデジタルツールを活用した授業が自然に行われ、情報活用能力が育まれる。' }
+      ],
+      uses: ['探究学習', 'グループワーク', 'ディベート', '協働問題解決', 'ICT活用授業']
+    },
+    {
+      src: 'images/real/real_04_lecture_room.jpg',
+      title: '多目的講義室【実写】',
+      zone: '対話ゾーン / 発表スペース',
+      desc: '木製段差スタンドとプロジェクター2台を備えた多目的講義室。可動式椅子でレイアウトを変えられ、発表・講義・グループワークに対応。',
+      effects: [
+        { icon: '🎤', text: '発表力・プレゼンテーション能力の育成。段差スタンドで聴衆と発表者の関係が明確になり、生徒が「伝える力」を実践的に鍛える場となる。' },
+        { icon: '🏛️', text: '多目的活用による施設効率化。講義・発表会・地域連携イベント・保護者説明会など多様な用途に対応し、空き教室問題を解消する。' },
+        { icon: '🌐', text: '地域への発信拠点。探究学習の成果を地域住民・企業・行政に向けて発表する場として、学校と地域をつなぐ機能を果たす。' }
+      ],
+      uses: ['探究発表会', '外部講師招聘', '地域向け報告会', '全校集会', '保護者説明会']
+    },
+    {
+      src: 'images/real/real_03_students_active.jpg',
+      title: '探究・制作活動【実写】',
+      zone: '協働ゾーン / 探究スペース',
+      desc: '山の緑を望む大型窓の前で、生徒たちが木製ブロックを使った制作活動中。ロボットカーも見え、探究・プロジェクト学習の実践的な場面。',
+      effects: [
+        { icon: '🔬', text: '探究学習・PBLの実践。地域課題を「発見→対話→提案→実装」するプロセスを体験することで、主体的に学ぶ力と問題解決能力が育まれる。' },
+        { icon: '🤖', text: 'STEM教育・創造的思考の育成。ロボット工学・プログラミング・デザイン思考を組み合わせた活動で、未来社会に必要な技術的リテラシーを養う。' },
+        { icon: '👥', text: '協働による社会性の発達。チームで課題に取り組む経験が、コミュニケーション能力・リーダーシップ・協調性を自然に育てる。' }
+      ],
+      uses: ['探究学習', 'STEM教育', 'ものづくり', '地域課題解決PJ', '総合的な探究の時間']
+    },
+    {
+      src: 'images/real/real_02_corridor_bench.jpg',
+      title: '廊下・くつろぎスペース【実写】',
+      zone: '支援ゾーン / インフォーマルスペース',
+      desc: '廊下沿いに設けられた木製ベンチと植池。プライベートポッドスタイルのくつろぎスペースが並び、休憩・自学・少人数対話の場となる。',
+      effects: [
+        { icon: '💚', text: '心理的安全性の確保。「授業中でも教室外でもない」第三の場所が、緊張感を和らげ、生徒が自分のペースで過ごせる居場所を提供する。' },
+        { icon: '🚶', text: '不登校・長期欠席生徒の段階復帰を支援。完全な教室復帰の前段階として、廊下や共用スペースから少しずつ学校環境に慣れる導線となる。' },
+        { icon: '🌿', text: '植物・自然素材による癒し効果。木材と緑が心理的ストレスを軽減し、生徒の精神的健康と学習意欲の維持に貢献する。' }
+      ],
+      uses: ['休憩・気分転換', '個人自学', '少人数対話', '段階復帰の導線', '放課後の居場所']
+    },
+    {
+      src: 'images/real/real_07_corridor_entry.jpg',
+      title: 'エントリー・廊下【実写】',
+      zone: '支援ゾーン / 動線設計',
+      desc: '屋内に植物を取り込んだエントリー廊下。ガラス越しにコモンズが見え、ドロップインチェアやエッグチェアが並ぶ。「立入禁止」の張り紙が現実的な課題を示す。',
+      effects: [
+        { icon: '🚪', text: '登校ハードルの低減。エントランスから教室への動線を「見える化」することで、不登校生徒が「どこまでなら入れるか」を自分で判断できる段階的な復帰を支援する。' },
+        { icon: '👁️', text: '空間の透明性による安心感。ガラス越しに内部の様子が見えることで、初めて登校する生徒や転入生が事前に環境を把握でき、不安を軽減する。' },
+        { icon: '🔧', text: '既存施設の課題を可視化。「立入禁止」の現状は、未活用スペースを未来型学習拠点へ転換する必要性を示す重要なエビデンスとなる。' }
+      ],
+      uses: ['登校支援・段階復帰', '来校者の案内', '施設改善の起点', '生徒の自主的な居場所選択']
+    },
+    {
+      src: 'images/gen/gen_01_library_commons.jpg',
+      title: '図書館・メディアコモンズ',
+      zone: '集中ゾーン / 知識の拠点',
+      desc: '木製書棚と吹き抜け天井の現代的図書館。ラップトップで作業する生徒たち。知の集積と発信の拠点となる集中ゾーン。',
+      effects: [
+        { icon: '📚', text: '情報リテラシーの育成。紙の書籍とデジタル資料を横断的に活用する環境が、批判的思考・情報収集・整理・発信の能力を体系的に育てる。' },
+        { icon: '🎯', text: '深い集中学習の実現。開放的でありながら静寂が保たれる空間設計が、長時間の集中を可能にし、探究学習の質を高める。' },
+        { icon: '🔗', text: '探究学習のハブ機能。調査・分析・まとめ・発表準備のすべてが一箇所で完結し、探究のサイクルを効率化する。' }
+      ],
+      uses: ['自主学習', '探究学習の調査', '読書活動', 'レポート作成', '放課後学習支援']
+    },
+    {
+      src: 'images/gen/gen_02_presentation_area.jpg',
+      title: '探究発表・プレゼンエリア',
+      zone: '対話ゾーン / 発信スペース',
+      desc: '木製段差スタンドに生徒が座り、発表者が大型スクリーンの前で探究成果を発表する。地域への返還・対外発信の場として活用。',
+      effects: [
+        { icon: '🎤', text: '発表力・表現力の育成。定期的な発表機会が「伝える力」を鍛え、生徒の自己効力感と自信を高める。対外発表数の増加がKPIとして機能する。' },
+        { icon: '🌍', text: '地域への学習成果の還元。地域住民・企業・行政を招いた発表会が、学校と地域の信頼関係を構築し、連携プロジェクトの拡大につながる。' },
+        { icon: '📈', text: '学校の認知度・魅力向上。生徒の発表が外部に発信されることで、中学生・保護者への学校PRとなり、志願倍率改善に貢献する。' }
+      ],
+      uses: ['探究成果発表会', '地域報告会', '外部審査員招聘', '生徒会活動', '保護者参観']
+    },
+    {
+      src: 'images/gen/gen_03_outdoor_terrace.jpg',
+      title: '屋外テラス・中庭',
+      zone: '支援ゾーン / アウトドア学習',
+      desc: 'グリーンソファとハンモックチェアが置かれた屋外テラス。晴れた日に生徒たちがリラックスする場。屋外学習・非公式の対話にも対応。',
+      effects: [
+        { icon: '🌞', text: '自然環境による学習効果の向上。屋外での活動が気分転換・集中力回復・ストレス軽減をもたらし、室内学習の質を高める相乗効果がある。' },
+        { icon: '🌱', text: '環境教育・サステナビリティ学習の場。緑化スペースを活用した植物観察・環境測定・地域の自然との関わりを通じた体験的学習が可能。' },
+        { icon: '💬', text: 'インフォーマルな対話の促進。非公式な場での生徒同士・生徒と教員の対話が、信頼関係の構築と心理的安全性の向上につながる。' }
+      ],
+      uses: ['屋外授業・野外学習', '休憩・気分転換', '環境教育', '非公式グループ活動', '地域交流イベント']
+    },
+    {
+      src: 'images/gen/gen_04_hybrid_studio.jpg',
+      title: 'ハイブリッド配信スタジオ',
+      zone: '配信ゾーン / ハイブリッド学習',
+      desc: 'プロ用カメラと大型モニターを備えた配信専用スタジオ。遠隔の生徒とリアルタイムで繋がるハイブリッド学習の拠点。不登校でも学びが止まらない環境。',
+      effects: [
+        { icon: '📡', text: '不登校・長期欠席生徒の学習継続支援。自宅や別室からリアルタイムで授業に参加できる環境が、学習の空白期間を防ぎ、単位修得率の向上に直結する。' },
+        { icon: '🔄', text: '段階的な復帰プロセスの設計。「完全在宅→別室参加→部分登校→完全復帰」という段階的な復帰を技術的に支援し、転退学率の低下をもたらす。' },
+        { icon: '🌐', text: '地域・全国への発信力強化。授業・探究発表・地域連携活動をオンライン配信することで、学校の取り組みを広く発信し、認知度向上と外部連携の拡大につながる。' }
+      ],
+      uses: ['不登校生徒の遠隔授業', '別室からの段階参加', '外部専門家のオンライン招聘', '探究発表のライブ配信', '他校との交流学習']
+    },
+    {
+      src: 'images/gen/gen_05_group_work.jpg',
+      title: 'グループ協働ゾーン',
+      zone: '協働ゾーン / プロジェクト学習',
+      desc: '丸テーブルとホワイトボードを使ったグループワークゾーン。地域連携プロジェクトや探究学習の協働の場。可動式家具で多様な配置に対応。',
+      effects: [
+        { icon: '🤝', text: '協働的問題解決能力の育成。チームで地域課題に取り組む経験が、コミュニケーション・合意形成・役割分担・リーダーシップを実践的に育てる。' },
+        { icon: '🗺️', text: '地域課題への主体的関与。地域の企業・NPO・行政との協働プロジェクトが、生徒の「地域への当事者意識」を高め、地域人材育成のKPI達成に貢献する。' },
+        { icon: '💡', text: 'アイデア創出・デザイン思考の実践。ホワイトボードを使ったブレインストーミングやプロトタイピングが、創造的思考と実装力を育む。' }
+      ],
+      uses: ['探究学習・PBL', '地域連携プロジェクト', 'グループディスカッション', 'アイデアソン', '異学年交流活動']
+    },
+    {
+      src: 'images/gen/gen_06_study_booths.jpg',
+      title: '個人集中ブース',
+      zone: '集中ゾーン / 個別支援',
+      desc: '木製パーティションで区切られた個人集中ブース。静穏な雰囲気で深い思考や試験対策に集中できる。不登校からの段階復帰の導線にも活用。',
+      effects: [
+        { icon: '🎯', text: '個別最適化学習の実現。生徒が自分のペース・スタイルで学べる環境が、学力の定着と学習意欲の維持につながる。特に学び直しが必要な生徒への支援効果が高い。' },
+        { icon: '🚶', text: '不登校生徒の段階復帰支援。「教室には入れないが個室なら集中できる」という生徒に対し、学習継続の場を提供し、完全復帰への橋渡しとなる。' },
+        { icon: '🧘', text: '感覚過敏・集中困難な生徒への配慮。視覚・聴覚的な刺激を遮断した環境が、多様な特性を持つ生徒の学習参加を可能にする。' }
+      ],
+      uses: ['個人自習・試験対策', '学び直し・補習', '不登校段階復帰', '個別指導', '静寂が必要な生徒の居場所']
+    },
+    {
+      src: 'images/gen/gen_07_teachers_office.jpg',
+      title: '教員ワークスペース',
+      zone: '組織改革 / 教員環境',
+      desc: 'オープンプランの教員ワークスペース。ガラス越しに生徒の学びが見え、教員同士の対話と協働が自然に生まれる環境。属人化解消にも寄与。',
+      effects: [
+        { icon: '👥', text: '教員間の協働・情報共有の促進。オープンな環境が教員同士の自然な対話を生み、授業改善・生徒支援に関する知識の共有と属人化の解消につながる。' },
+        { icon: '📊', text: '教員エンゲージメントの向上。働きやすい環境が教員の職務満足度を高め、月次パルス調査でのエンゲージメント指標改善に貢献する。' },
+        { icon: '👁️', text: '生徒の学びへの即時対応。ガラス越しに生徒の様子が見えることで、困っている生徒への早期介入が可能になり、不登校の予防的支援に機能する。' }
+      ],
+      uses: ['教員協働・授業研究', '生徒の見守り', '保護者面談', '外部連携者との打ち合わせ', '教員研修']
+    },
+    {
+      src: 'images/gen/gen_08_community_lab.jpg',
+      title: '地域連携ラボ',
+      zone: '協働ゾーン / 地域連携',
+      desc: '地域企業・NPO・大学との協働プロジェクトの場。地域課題を発見→対話→提案→実装するプロセスをサポートする拠点。',
+      effects: [
+        { icon: '🌍', text: '地域人材育成の核心。生徒が実際の地域課題に取り組む体験が、「地域への当事者意識」と「実装する力」を育て、卒業後も地域に貢献する人材を輩出する。' },
+        { icon: '🤝', text: '学校と地域の信頼関係構築。企業・NPO・行政との継続的な協働が、学校への地域からの信頼と支援を高め、学校の持続可能性を強化する。' },
+        { icon: '📈', text: '地域連携KPIの達成。連携PJ数・協働先数・成果還元数・対外発表数という4つのKPI指標の改善に直接貢献する。' }
+      ],
+      uses: ['地域課題解決PJ', '企業・NPOとの協働', '大学連携研究', '地域フィールドワーク', '社会実装プロジェクト']
+    },
+    {
+      src: 'images/gen/gen_09_multipurpose_hall.jpg',
+      title: '多目的ホール・体育館',
+      zone: '対話ゾーン / 地域開放',
+      desc: '高天井と自然光が差し込む大型多目的ホール。全校集会・発表会・地域イベントなど学校と地域をつなぐ共用スペース。',
+      effects: [
+        { icon: '🏛️', text: '学校の地域拠点化。地域住民・企業・行政が集まるイベントの場として機能することで、学校が「地域の知的インフラ」として認知され、志願者増加につながる。' },
+        { icon: '🎭', text: '表現・発表機会の多様化。演劇・音楽・スポーツ・発表会など多様な活動が一つの空間で実現し、生徒の多様な才能と表現力を育む。' },
+        { icon: '🔄', text: '空き施設の有効活用。現在未稼働の施設をリノベーションすることで、大規模新築なしに学校の機能を大幅に向上させるコスト効率の高い改革が可能。' }
+      ],
+      uses: ['全校集会・式典', '探究発表会', '地域イベント・文化祭', '体育・スポーツ', '外部団体との共用']
+    },
+    {
+      src: 'images/gen/gen_10_morning_entrance.jpg',
+      title: '朝のエントランス・登校',
+      zone: '定着支援 / 学校文化',
+      desc: '桜の木と青空の中、生徒たちが登校する朝のエントランス。「この学校が好き」と言える居場所と誇りを持った学校の姿。',
+      effects: [
+        { icon: '💚', text: '学校への帰属意識・愛着の形成。「この学校が好き」と言える環境が、長期欠席の新規発生を抑制し、定着率の向上に最も根本的な影響を与える。' },
+        { icon: '📉', text: '不登校・転退学の予防。毎朝の登校が「楽しみ」になる学校環境が、長期欠席の連鎖を断ち切り、転退学率の低下というKPI達成に貢献する。' },
+        { icon: '🌸', text: '学校文化・アイデンティティの醸成。美しい環境と活気ある登校風景が、在校生・卒業生・地域住民の「学校への誇り」を育て、口コミによる認知拡大につながる。' }
+      ],
+      uses: ['日常の登校支援', '新入生・転入生の受け入れ', '学校説明会での印象形成', '卒業生との繋がり', '地域への学校PR']
+    }
+  ];
+  let lbIdx = 0;
+  function openLB(i) {
+    lbIdx = i; updateLB();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeLBBg(e) { if (e.target.id === 'lightbox') closeLB(); }
+  function navLB(d) { lbIdx = (lbIdx + d + lbData.length) % lbData.length; updateLB(); }
+  function updateLB() {
+    const d = lbData[lbIdx];
+    document.getElementById('lb-img').src = d.src;
+    document.getElementById('lb-img').alt = d.title;
+    document.getElementById('lb-title').textContent = d.title;
+    document.getElementById('lb-desc').textContent = d.desc;
+    document.getElementById('lb-counter').textContent = `${String(lbIdx+1).padStart(2,'0')} / ${lbData.length}`;
+    // Zone tag
+    const zoneEl = document.getElementById('lb-zone');
+    if (zoneEl) zoneEl.textContent = d.zone || '';
+    // Effects
+    const effectsEl = document.getElementById('lb-effects');
+    if (effectsEl && d.effects) {
+      effectsEl.innerHTML = d.effects.map(e =>
+        '<div class="lb-effect-item"><span class="lb-effect-icon">' + e.icon + '</span><span class="lb-effect-text">' + e.text + '</span></div>'
+      ).join('');
+    }
+    // Use tags
+    const usesEl = document.getElementById('lb-uses');
+    if (usesEl && d.uses) {
+      usesEl.innerHTML = d.uses.map(u =>
+        '<span class="lb-use-tag">' + u + '</span>'
+      ).join('');
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'ArrowLeft') navLB(-1);
+    if (e.key === 'ArrowRight') navLB(1);
+    if (e.key === 'Escape') closeLB();
+  });
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 80;
+    sections.forEach(s => {
+      const top = s.offsetTop, h = s.offsetHeight;
+      const id = s.getAttribute('id');
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (link) link.style.color = (y >= top && y < top + h) ? 'white' : '';
+    });
+  });
+</script>
+</body>
+</html>
